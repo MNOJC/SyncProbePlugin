@@ -55,13 +55,20 @@ void FSyncProbeSimulationController::ApplyToPIEWorlds()
     for (const FWorldContext& Context : GEngine->GetWorldContexts())
     {
         if (Context.WorldType != EWorldType::PIE) continue;
+        
         UWorld* World = Context.World();
+        
         if (!IsValid(World)) continue;
+        
         UNetDriver* NetDriver = World->GetNetDriver();
+        
         if (!IsValid(NetDriver)) continue;
+        
         const TWeakObjectPtr<UNetDriver> Key(NetDriver);
+        
         if (!OriginalSettings.Contains(Key)) OriginalSettings.Add(Key, NetDriver->PacketSimulationSettings);
         FPacketSimulationSettings NewSettings;
+        
         NewSettings.ResetSettings();
         NewSettings.PktLag = Settings.LatencyMs;
         NewSettings.PktLagVariance = Settings.LatencyMs > 0 ? Settings.JitterMs : 0;
@@ -70,6 +77,8 @@ void FSyncProbeSimulationController::ApplyToPIEWorlds()
         NewSettings.PktJitter = 0;
         NewSettings.PktLoss = Settings.PacketLossPercent;
         NetDriver->SetPacketSimulationSettings(NewSettings);
+        
+        
     }
 }
 
