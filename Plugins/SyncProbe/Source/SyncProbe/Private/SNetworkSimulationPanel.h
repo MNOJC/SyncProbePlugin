@@ -5,6 +5,9 @@
 #include "Widgets/SCompoundWidget.h"
 #include "SyncProbeSimulationController.h"
 
+class SWidgetSwitcher;
+class SNetworkMonitoringPanel;
+
 class SNetworkSimulationPanel : public SCompoundWidget
 {
 public:
@@ -13,6 +16,14 @@ public:
     SLATE_END_ARGS()
     void Construct(const FArguments& InArgs);
 private:
+    TSharedRef<SWidget> BuildSimulationPage();
+    TSharedRef<SWidget> BuildTargetMenu();
+    FText GetTargetText() const;
+    FReply OnPageClicked(int32 PageIndex);
+    FSlateColor GetPageColor(int32 PageIndex) const;
+    TSharedPtr<SWidgetSwitcher> PageSwitcher;
+    TSharedPtr<SNetworkMonitoringPanel> MonitoringPanel;
+    int32 ActivePage = 0;
     FReply OnProfileClicked(ESyncProbeProfile InProfile);
     FReply OnToggleClicked();
     void OnLatencyChanged(float Value);

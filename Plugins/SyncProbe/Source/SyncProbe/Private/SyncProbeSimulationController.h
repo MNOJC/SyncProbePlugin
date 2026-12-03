@@ -3,6 +3,15 @@
 #include "CoreMinimal.h"
 #include "Engine/NetDriver.h"
 
+class UNetConnection;
+
+struct FSyncProbeEmulationTarget
+{
+    TWeakObjectPtr<UNetDriver> Driver;
+    TWeakObjectPtr<UNetConnection> Connection;
+    FString Label;
+};
+
 enum class ESyncProbeProfile : uint8 { Ideal, Stable, Unstable, Custom };
 
 struct FSyncProbeSimulationSettings
@@ -20,7 +29,13 @@ public:
     void SetJitter(int32 InJitterMs);
     void SetPacketLoss(int32 InPacketLossPercent);
     void SetEnabled(bool bInEnabled);
-    void ApplyToPIEWorlds();
+    void ApplyToPIEWorlds(bool bRefreshExisting = true);
+    void EndPIE();
+    void SetGlobalTarget();
+    void SetPlayerTarget(const FSyncProbeEmulationTarget& Target);
+    void GetAvailableTargets(TArray<FSyncProbeEmulationTarget>& Targets) const;
+    FString GetTargetLabel() const;
+    bool IsGlobalTarget() const { return bGlobalTarget; }
     void RestoreOriginalSettings();
     bool IsEnabled() const { return bEnabled; }
     int32 GetAppliedDriverCount() const;
@@ -31,5 +46,7 @@ private:
     ESyncProbeProfile Profile = ESyncProbeProfile::Ideal;
     FSyncProbeSimulationSettings Settings;
     bool bEnabled = false;
+    bool bGlobalTarget = true;
+    FSyncProbeEmulationTarget SelectedTarget;
     TMap<TWeakObjectPtr<UNetDriver>, FPacketSimulationSettings> OriginalSettings;
 };

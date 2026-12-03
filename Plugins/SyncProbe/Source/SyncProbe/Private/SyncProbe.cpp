@@ -4,6 +4,7 @@
 #include "SyncProbeStyle.h"
 #include "SyncProbeCommands.h"
 #include "Editor.h"
+#include "Containers/Ticker.h"
 #include "Framework/Commands/UICommandList.h"
 #include "Framework/Docking/TabManager.h"
 #include "ToolMenus.h"
@@ -21,6 +22,7 @@ void FSyncProbeModule::StartupModule()
     PluginCommands = MakeShared<FUICommandList>();
     PluginCommands->MapAction(FSyncProbeCommands::Get().OpenPluginWindow, FExecuteAction::CreateRaw(this, &FSyncProbeModule::PluginButtonClicked), FCanExecuteAction());
     SimulationController = MakeShared<FSyncProbeSimulationController>();
+    SimulationTickerHandle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateRaw(this, &FSyncProbeModule::RefreshSimulation), 0.25f);
     FEditorDelegates::PostPIEStarted.AddRaw(this, &FSyncProbeModule::OnPostPIEStarted);
     FEditorDelegates::PrePIEEnded.AddRaw(this, &FSyncProbeModule::OnPrePIEEnded);
     UToolMenus::RegisterStartupCallback(FSimpleMulticastDelegate::FDelegate::CreateRaw(this, &FSyncProbeModule::RegisterMenus));
@@ -31,6 +33,7 @@ void FSyncProbeModule::StartupModule()
 
 void FSyncProbeModule::ShutdownModule()
 {
+    FTSTicker::GetCoreTicker().RemoveTicker(SimulationTickerHandle);
     FEditorDelegates::PostPIEStarted.RemoveAll(this);
     FEditorDelegates::PrePIEEnded.RemoveAll(this);
     if (SimulationController.IsValid()) SimulationController->RestoreOriginalSettings();
@@ -55,14 +58,22 @@ void FSyncProbeModule::PluginButtonClicked()
     FGlobalTabmanager::Get()->TryInvokeTab(SyncProbeTabName);
 }
 
+bool FSyncProbeModule::RefreshSimulation(float DeltaTime)
+{
+    if (bPIEActive && SimulationController.IsValid() && SimulationController->IsEnabled()) SimulationController->ApplyToPIEWorlds(false);
+    return true;
+}
+
 void FSyncProbeModule::OnPostPIEStarted(bool bIsSimulating)
 {
+    bPIEActive = true;
     if (SimulationController.IsValid()) SimulationController->ApplyToPIEWorlds();
 }
 
 void FSyncProbeModule::OnPrePIEEnded(bool bIsSimulating)
 {
-    if (SimulationController.IsValid()) SimulationController->RestoreOriginalSettings();
+    bPIEActive = false;
+    if (SimulationController.IsValid()) SimulationController->EndPIE();
 }
 
 void FSyncProbeModule::RegisterMenus()
