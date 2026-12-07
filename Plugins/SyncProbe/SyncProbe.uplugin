@@ -1,11 +1,11 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "1.0",
+	"VersionName": "0.1.0",
 	"FriendlyName": "SyncProbe",
-	"Description": "",
-	"Category": "Other",
-	"CreatedBy": "",
+	"Description": "Network simulation and monitoring tool for multiplayer development in Unreal Engine.",
+	"Category": "Networking",
+	"CreatedBy": "MNOJC",
 	"CreatedByURL": "",
 	"DocsURL": "",
 	"MarketplaceURL": "",
@@ -13,7 +13,7 @@
 	"CanContainContent": false,
 	"IsBetaVersion": false,
 	"IsExperimentalVersion": false,
-	"Installed": false,
+	"Installed": true,
 	"Modules": [
 		{
 			"Name": "SyncProbe",

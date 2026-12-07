@@ -41,7 +41,7 @@ TSharedRef< FSlateStyleSet > FSyncProbeStyle::Create()
 	TSharedRef< FSlateStyleSet > Style = MakeShareable(new FSlateStyleSet("SyncProbeStyle"));
 	Style->SetContentRoot(IPluginManager::Get().FindPlugin("SyncProbe")->GetBaseDir() / TEXT("Resources"));
 
-	Style->Set("SyncProbe.OpenPluginWindow", new IMAGE_BRUSH_SVG(TEXT("PlaceholderButtonIcon"), Icon20x20));
+	Style->Set("SyncProbe.OpenPluginWindow", new IMAGE_BRUSH_SVG(TEXT("SyncProbeIcon"), Icon20x20));
 
 	return Style;
 }
