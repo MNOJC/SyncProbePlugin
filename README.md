@@ -1,6 +1,6 @@
 # SyncProbe
 
-SyncProbe is a C++ plugin for Unreal Engine designed to simplify network simulation, monitoring and debugging during multiplayer development.
+SyncProbe is a C++ plugin for Unreal Engine designed to simplify network simulation, monitoring, and debugging during multiplayer development. Primarily aimed at **solo and independent developers**, it provides accessible, easy-to-use tools to test network conditions, identify performance issues, and improve multiplayer experiences without requiring advanced networking expertise.
 
 ## Download
 
